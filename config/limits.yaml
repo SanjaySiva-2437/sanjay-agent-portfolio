@@ -1,0 +1,10 @@
+# PLACEHOLDERS. Nothing enforces these yet; Sentinel does from Phase 2.
+# Final numbers are Sanjay's decision before launch.
+visitor:
+  requests_per_minute: 10
+  requests_per_day: 100
+agents:
+  max_steps_per_question: 12
+spend:
+  # Hard cap in USD. 0 means no paid usage is allowed.
+  monthly_cap_usd: 0

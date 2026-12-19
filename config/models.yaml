@@ -1,0 +1,38 @@
+# Which model each agent uses. Open models only; every provider speaks the
+# OpenAI-compatible chat API. Code never hard-codes a model name.
+#
+# null = not chosen yet. Hosted models are filled in when the model layer is built
+# (Phase 2), after checking the providers' current limits and prices.
+
+providers:
+  ollama:
+    base_url_env: OLLAMA_BASE_URL
+    api_key_env: null
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+# fast = routing, lookups and checks. writer = text that visitors read.
+# Providers are tried in order.
+modes:
+  dev:
+    fast: [{ provider: ollama, model: "llama3.2:3b" }]
+    writer: [{ provider: ollama, model: "llama3.2:3b" }]
+  free:
+    fast: [{ provider: groq, model: null }, { provider: openrouter, model: null }]
+    writer: [{ provider: groq, model: null }, { provider: openrouter, model: null }]
+  paid:
+    fast: [{ provider: openrouter, model: null }]
+    writer: [{ provider: openrouter, model: null }]
+
+agents:
+  conductor: fast
+  archivist: fast
+  codewright: fast
+  scout: fast
+  sentinel: fast
+  interpreter: writer
+  composer: writer
