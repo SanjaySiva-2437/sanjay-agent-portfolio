@@ -1,0 +1,25 @@
+# Render Blueprint for the API. The website deploys separately on Vercel.
+services:
+  - type: web
+    name: sanjay-portfolio-api
+    runtime: python
+    plan: free # sleeps after 15 idle minutes; revisit in Phase 8
+    region: singapore # cannot be changed after creation
+    rootDir: api
+    buildCommand: uv sync --locked --no-dev
+    startCommand: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    buildFilter: # relative to the repo root, not rootDir
+      paths:
+        - api/**
+        - config/**
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: UV_VERSION
+        value: 0.14.0
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        sync: false # Render asks for this: the Vercel site address
