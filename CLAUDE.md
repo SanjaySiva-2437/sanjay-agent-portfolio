@@ -34,6 +34,11 @@ animating into place.
 - Team page (one Apple-product-style page per agent: what it does, tools, model,
   prompt design, live stats, replay of a real trace) + "How this site works" live diagram
 - "Classic version" link to the existing static site: https://sanjay-portfolio-rust.vercel.app/
+- Atlas page: an interactive knowledge graph of everything in /knowledge (projects, smaller
+  projects, research areas, skills, experience, notes). Built automatically from each file's
+  front-matter `type` and `links`; grouped by type, sized by `importance`; hover highlights
+  neighbours, click opens a summary card with sources; filter chips and search; nodes an
+  agent cites in an answer light up.
 
 ## 3. The 7 agents
 
@@ -126,13 +131,14 @@ All choices live in `config/models.yaml` and `.env`.
 ## 7. Phases
 
 0. Setup: repo structure, tooling, deployment pipeline
-1. Knowledge base (Markdown files with front-matter: tags, dates, links, audience notes)
+1. Knowledge base (Markdown files with front-matter as defined in knowledge/README.md:
+   id, type, importance, summary, dates, tags, links, sources)
 2. Ingestion + Archivist + Sentinel + streaming + trace panel
 3. Conductor + Interpreter + Codewright + first evals
 4. Scout + Paste the job → **FIRST USABLE VERSION, ship it**
 5. Design system + component library + Composer + adaptation loop
 6. Exploded-view project pages (DocGen, HandSpan, CattleGo)
-7. Team page, How-this-site-works, contact agent
+7. Team page, Atlas page, How-this-site-works, contact agent
 8. Hardening, full evals, performance, mobile, launch
 
 Projects to cover: DocGen, HandSpan (ISL translator), CattleGo; experience: Stabilitas
